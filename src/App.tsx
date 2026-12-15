@@ -279,7 +279,7 @@ export function App() {
             {/* Comparativo Visual: Estudo Passivo vs Estudo Ativo */}
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               {/* Estudo Passivo */}
-              <div className="rounded-2xl border border-white/10 bg-[#151515] p-7 sm:p-8">
+              <div className="rounded-2xl border-2 border-white/10 bg-[#151515] p-7 sm:p-8">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
                     <span className="text-xs font-semibold tracking-[0.18em] text-[#B5B2A8] uppercase">
@@ -305,7 +305,7 @@ export function App() {
               </div>
 
               {/* Estudo Ativo */}
-              <div className="relative rounded-2xl border border-[#C9A44C]/45 bg-gradient-to-b from-[#1A1710] to-[#121212] p-7 shadow-[0_20px_50px_-24px_rgba(201,164,76,0.35)] sm:p-8">
+              <div className="relative rounded-2xl border-2 border-[#C9A44C]/45 bg-gradient-to-b from-[#1A1710] to-[#121212] p-7 shadow-[0_20px_50px_-24px_rgba(201,164,76,0.35)] sm:p-8">
                 <div className="flex items-center justify-between border-b border-[#C9A44C]/25 pb-4">
                   <div>
                     <span className="text-xs font-semibold tracking-[0.18em] text-[#E5C76B] uppercase">
@@ -504,7 +504,7 @@ export function App() {
               {BENEFITS.map((benefit) => (
                 <div
                   key={benefit.number}
-                  className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#121212] p-6 transition-colors hover:border-[#C9A44C]/40"
+                  className="flex flex-col justify-between rounded-2xl border-2 border-white/[0.08] bg-[#121212] p-6 transition-colors hover:border-[#C9A44C]/40"
                 >
                   <div>
                     <span className="font-serif text-3xl font-bold text-[#C9A44C]">
@@ -530,7 +530,7 @@ export function App() {
           className="reveal-section border-y border-[#C9A44C]/25 bg-gradient-to-b from-[#12100B] via-[#0D0D0D] to-[#090909] py-20 sm:py-24"
         >
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
-            <div className="overflow-hidden rounded-3xl border border-[#C9A44C]/40 bg-[#121212] shadow-[0_30px_80px_-24px_rgba(201,164,76,0.28)]">
+            <div className="overflow-hidden rounded-3xl border-2 border-[#C9A44C]/40 bg-[#121212] shadow-[0_30px_80px_-24px_rgba(201,164,76,0.28)]">
               <div className="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
                 <div className="flex justify-center lg:col-span-5">
                   <BookMockup3D variant="front" size="compact" />

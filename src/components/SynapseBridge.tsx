@@ -13,87 +13,64 @@ interface PathwaySpec {
   width: number;
 }
 
+// Versão 1: Feixes sinápticos simétricos irradiando do bloco superior para o inferior
 const BASE_PATHWAYS: PathwaySpec[] = [
   {
-    d: 'M 130 2 C 165 36, 88 72, 185 108',
-    color: '#C9A44C',
-    sparkColor: '#FFF3C4',
-    speed: 0.42,
+    d: 'M 600 2 C 600 38, 280 62, 270 108',
+    color: '#E5C76B',
+    sparkColor: '#FFF6D6',
+    speed: 0.46,
     delay: 0.0,
+    width: 1.55,
+  },
+  {
+    d: 'M 600 2 C 600 42, 600 68, 600 108',
+    color: '#FFE082',
+    sparkColor: '#FFF9E6',
+    speed: 0.54,
+    delay: 0.12,
+    width: 1.8,
+  },
+  {
+    d: 'M 600 2 C 600 38, 920 62, 930 108',
+    color: '#E5C76B',
+    sparkColor: '#FFF6D6',
+    speed: 0.46,
+    delay: 0.24,
+    width: 1.55,
+  },
+  {
+    d: 'M 370 2 C 378 40, 448 64, 440 108',
+    color: '#C9A44C',
+    sparkColor: '#FFF1C2',
+    speed: 0.5,
+    delay: 0.36,
     width: 1.4,
   },
   {
-    d: 'M 265 2 C 235 42, 378 58, 330 108',
-    color: '#E5C76B',
-    sparkColor: '#FFF8DF',
-    speed: 0.52,
-    delay: 0.21,
-    width: 1.6,
-  },
-  {
-    d: 'M 410 2 C 468 38, 305 74, 342 108',
+    d: 'M 830 2 C 822 40, 752 64, 760 108',
     color: '#C9A44C',
-    sparkColor: '#FFE598',
-    speed: 0.37,
+    sparkColor: '#FFF1C2',
+    speed: 0.5,
     delay: 0.48,
-    width: 1.3,
+    width: 1.4,
   },
+  // Sinapses cruzadas na chegada ao bloco inferior
   {
-    d: 'M 560 2 C 512 36, 650 68, 595 108',
+    d: 'M 270 108 C 365 86, 490 90, 600 108',
     color: '#F5B942',
-    sparkColor: '#FFF6D4',
-    speed: 0.56,
-    delay: 0.14,
-    width: 1.7,
-  },
-  {
-    d: 'M 645 2 C 720 34, 540 78, 520 108',
-    color: '#C9A44C',
-    sparkColor: '#FFF0B8',
-    speed: 0.44,
+    sparkColor: '#FFF6D6',
+    speed: 0.42,
     delay: 0.62,
-    width: 1.3,
+    width: 1.25,
   },
   {
-    d: 'M 775 2 C 722 48, 885 56, 835 108',
-    color: '#E5C76B',
-    sparkColor: '#FFF7DB',
-    speed: 0.49,
-    delay: 0.33,
-    width: 1.5,
-  },
-  {
-    d: 'M 945 2 C 990 38, 825 72, 968 108',
-    color: '#C9A44C',
-    sparkColor: '#FFE8A3',
-    speed: 0.41,
-    delay: 0.55,
-    width: 1.35,
-  },
-  {
-    d: 'M 1045 2 C 972 44, 1088 76, 922 108',
-    color: '#E5C76B',
-    sparkColor: '#FFF4CE',
-    speed: 0.53,
-    delay: 0.78,
-    width: 1.45,
-  },
-  // Cross-synaptic relays in mid-gap
-  {
-    d: 'M 210 38 C 325 64, 450 44, 575 74',
-    color: '#25B8FF',
-    sparkColor: '#B8ECFF',
-    speed: 0.61,
-    delay: 0.39,
-    width: 1.15,
-  },
-  {
-    d: 'M 815 44 C 715 70, 625 48, 505 80',
+    d: 'M 930 108 C 835 86, 710 90, 600 108',
     color: '#F5B942',
-    sparkColor: '#FFF3C4',
-    speed: 0.58,
-    delay: 0.69,
-    width: 1.15,
+    sparkColor: '#FFF6D6',
+    speed: 0.42,
+    delay: 0.72,
+    width: 1.25,
   },
 ];
 
@@ -195,9 +172,9 @@ export function SynapseBridge({ variant = 0 }: SynapseBridgeProps) {
         }
 
         if (endEl) {
-          const burst = prog > 0.84 ? (1 - (prog - 0.84) / 0.16) * 0.85 : 0.18;
+          const burst = prog > 0.82 ? (1 - (prog - 0.82) / 0.18) * 1.0 : 0.28;
           endEl.setAttribute('opacity', burst.toFixed(2));
-          endEl.setAttribute('r', (prog > 0.84 ? 4.8 : 2.6).toFixed(1));
+          endEl.setAttribute('r', (prog > 0.82 ? 6.2 : 3.2).toFixed(1));
         }
       }
     };

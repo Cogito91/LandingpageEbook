@@ -698,7 +698,7 @@ export function BrainExplorer3D() {
 
         {/* Grid principal: Palco 3D + Painel Científico */}
         <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
-          <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_50%_45%,#171510_0%,#0B0B0B_65%,#070707_100%)] sm:min-h-[450px] lg:col-span-7">
+          <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border-2 border-white/10 bg-[radial-gradient(circle_at_50%_45%,#171510_0%,#0B0B0B_65%,#070707_100%)] sm:min-h-[450px] lg:col-span-7">
             <div className="pointer-events-none relative z-10 flex flex-wrap items-center justify-between gap-2 px-5 pt-4 text-[11px] text-[#B5B2A8]">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-black/50 px-2.5 py-1 backdrop-blur-sm">
                 <Rotate3d className="h-3.5 w-3.5 text-[#E5C76B]" aria-hidden="true" />
@@ -780,7 +780,7 @@ export function BrainExplorer3D() {
           </div>
 
           {/* Painel Lateral */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121212] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border-2 border-white/10 bg-[#121212] p-6 sm:p-8 lg:col-span-5">
             {activeInfo ? (
               <div>
                 <div className="flex items-center justify-between gap-3">

@@ -71,7 +71,7 @@ export function BookPreviewGallery() {
         {/* Grid: Figura em destaque + Seletor de 3 ilustrações e Mini-Flashcard */}
         <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
           {/* Quadro da Ilustração */}
-          <div className="flex flex-col justify-between rounded-3xl border border-[#C9A44C]/35 bg-[#141414] p-5 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.95)] sm:p-7 lg:col-span-7">
+          <div className="flex flex-col justify-between rounded-3xl border-2 border-[#C9A44C]/35 bg-[#141414] p-5 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.95)] sm:p-7 lg:col-span-7">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <span className="text-xs font-bold tracking-wider text-[#E5C76B] uppercase">
                 Ilustração do Manual • {currentFigure.tag}
@@ -100,7 +100,7 @@ export function BookPreviewGallery() {
 
           {/* Seletor das 3 figuras + Demonstração rápida de Active Recall */}
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-            <div className="rounded-2xl border border-white/10 bg-[#121212] p-5">
+            <div className="rounded-2xl border-2 border-white/10 bg-[#121212] p-5">
               <p className="text-xs font-bold tracking-[0.18em] text-[#C9A44C] uppercase">
                 Exemplos de esquemas do livro
               </p>
@@ -142,7 +142,7 @@ export function BookPreviewGallery() {
             </div>
 
             {/* Demonstração rápida de Active Recall */}
-            <div className="rounded-2xl border border-[#C9A44C]/30 bg-gradient-to-b from-[#17140D] to-[#111111] p-5">
+            <div className="rounded-2xl border-2 border-[#C9A44C]/30 bg-gradient-to-b from-[#17140D] to-[#111111] p-5">
               <span className="text-xs font-bold tracking-[0.18em] text-[#E5C76B] uppercase">
                 Experimente a Evocação Ativa
               </span>
