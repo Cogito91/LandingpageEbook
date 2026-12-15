@@ -13,10 +13,10 @@ interface PathwaySpec {
   width: number;
 }
 
-// Versão 1: Feixes sinápticos simétricos irradiando do bloco superior para o inferior
+// Versão 1: Feixes sinápticos simétricos conectando diretamente a borda inferior à borda superior
 const BASE_PATHWAYS: PathwaySpec[] = [
   {
-    d: 'M 600 2 C 600 38, 280 62, 270 108',
+    d: 'M 600 0 C 600 38, 280 62, 270 110',
     color: '#E5C76B',
     sparkColor: '#FFF6D6',
     speed: 0.46,
@@ -24,7 +24,7 @@ const BASE_PATHWAYS: PathwaySpec[] = [
     width: 1.55,
   },
   {
-    d: 'M 600 2 C 600 42, 600 68, 600 108',
+    d: 'M 600 0 C 600 42, 600 68, 600 110',
     color: '#FFE082',
     sparkColor: '#FFF9E6',
     speed: 0.54,
@@ -32,7 +32,7 @@ const BASE_PATHWAYS: PathwaySpec[] = [
     width: 1.8,
   },
   {
-    d: 'M 600 2 C 600 38, 920 62, 930 108',
+    d: 'M 600 0 C 600 38, 920 62, 930 110',
     color: '#E5C76B',
     sparkColor: '#FFF6D6',
     speed: 0.46,
@@ -40,7 +40,7 @@ const BASE_PATHWAYS: PathwaySpec[] = [
     width: 1.55,
   },
   {
-    d: 'M 370 2 C 378 40, 448 64, 440 108',
+    d: 'M 370 0 C 378 40, 448 64, 440 110',
     color: '#C9A44C',
     sparkColor: '#FFF1C2',
     speed: 0.5,
@@ -48,16 +48,16 @@ const BASE_PATHWAYS: PathwaySpec[] = [
     width: 1.4,
   },
   {
-    d: 'M 830 2 C 822 40, 752 64, 760 108',
+    d: 'M 830 0 C 822 40, 752 64, 760 110',
     color: '#C9A44C',
     sparkColor: '#FFF1C2',
     speed: 0.5,
     delay: 0.48,
     width: 1.4,
   },
-  // Sinapses cruzadas na chegada ao bloco inferior
+  // Sinapses cruzadas na chegada à borda do bloco inferior
   {
-    d: 'M 270 108 C 365 86, 490 90, 600 108',
+    d: 'M 270 110 C 365 86, 490 90, 600 110',
     color: '#F5B942',
     sparkColor: '#FFF6D6',
     speed: 0.42,
@@ -65,7 +65,7 @@ const BASE_PATHWAYS: PathwaySpec[] = [
     width: 1.25,
   },
   {
-    d: 'M 930 108 C 835 86, 710 90, 600 108',
+    d: 'M 930 110 C 835 86, 710 90, 600 110',
     color: '#F5B942',
     sparkColor: '#FFF6D6',
     speed: 0.42,
@@ -194,7 +194,7 @@ export function SynapseBridge({ variant = 0 }: SynapseBridgeProps) {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="pointer-events-none relative z-10 -my-16 h-32 w-full overflow-visible sm:-my-20 sm:h-40"
+      className="pointer-events-none relative z-20 -my-6 h-12 w-full overflow-visible sm:-my-8 sm:h-16"
     >
       <div className="mx-auto h-full max-w-6xl px-2 sm:px-6">
         <svg

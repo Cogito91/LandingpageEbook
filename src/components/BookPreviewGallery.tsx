@@ -49,9 +49,9 @@ export function BookPreviewGallery() {
   return (
     <section
       id="previas"
-      className="reveal-section border-b border-white/[0.06] bg-[#0C0C0C] py-20 sm:py-24"
+      className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16">
         {/* Cabeçalho */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#C9A44C]/30 bg-[#151515] px-3.5 py-1 text-xs font-semibold tracking-[0.2em] text-[#E5C76B] uppercase">

@@ -187,7 +187,7 @@ export function App() {
 
       <main id="topo">
         {/* 1. PRIMEIRA DOBRA — HERO SECTION */}
-        <section className="relative overflow-hidden border-b border-white/[0.06] pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+        <section className="relative overflow-hidden px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-8">
           <NeuralCanvas />
 
           {/* Brilho radial dourado sutil */}
@@ -196,7 +196,7 @@ export function App() {
             className="pointer-events-none absolute top-0 right-1/4 h-[520px] w-[520px] -translate-y-1/3 rounded-full bg-[radial-gradient(circle,rgba(201,164,76,0.14)_0%,transparent_70%)] blur-3xl"
           />
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/80 px-5 py-10 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-14 lg:grid-cols-12 lg:gap-10">
             {/* Coluna esquerda: Copy principal */}
             <div className="lg:col-span-7">
               <p className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[#C9A44C]/30 bg-[#141414] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#E5C76B] uppercase">
@@ -251,8 +251,8 @@ export function App() {
         <SynapseBridge variant={0} />
 
         {/* 2. SEÇÃO — O PROBLEMA */}
-        <section id="problema" className="reveal-section border-b border-white/[0.06] bg-[#0D0D0D] py-20 sm:py-24">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <section id="problema" className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
+          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16">
             <div className="mx-auto max-w-3xl text-center">
               <p className="font-serif text-sm font-semibold tracking-[0.22em] text-[#C9A44C] uppercase">
                 O Diagnóstico
@@ -341,8 +341,8 @@ export function App() {
         <SynapseBridge variant={2} />
 
         {/* 3. SEÇÃO — O QUE VOCÊ VAI APRENDER */}
-        <section id="conteudo" className="py-20 sm:py-24">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <section id="conteudo" className="bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
+          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16">
             <div className="reveal-section max-w-2xl">
               <p className="font-serif text-sm font-semibold tracking-[0.22em] text-[#C9A44C] uppercase">
                 Conteúdo do Manual
@@ -390,8 +390,8 @@ export function App() {
         <SynapseBridge variant={4} />
 
         {/* 4. SEÇÃO — APRESENTAÇÃO DO PRODUTO */}
-        <section className="reveal-section border-y border-white/[0.06] bg-[#0D0D0D] py-20 sm:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <section className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16 lg:grid-cols-12">
             {/* Mockup 3D com alternância frente/verso da capa original */}
             <div className="flex flex-col items-center lg:col-span-5">
               <BookMockup3D variant={coverSide} size="showcase" />
@@ -489,8 +489,8 @@ export function App() {
         <SynapseBridge variant={5} />
 
         {/* 5. SEÇÃO — BENEFÍCIOS */}
-        <section className="reveal-section py-20 sm:py-24">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <section className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
+          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16">
             <div className="max-w-2xl">
               <p className="font-serif text-sm font-semibold tracking-[0.22em] text-[#C9A44C] uppercase">
                 Transformação Prática
@@ -527,9 +527,9 @@ export function App() {
         {/* 6. SEÇÃO — OFERTA, COMPRA E AUTOMAÇÃO DA VENDA */}
         <section
           id="oferta"
-          className="reveal-section border-y border-[#C9A44C]/25 bg-gradient-to-b from-[#12100B] via-[#0D0D0D] to-[#090909] py-20 sm:py-24"
+          className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8"
         >
-          <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <div className="mx-auto max-w-5xl">
             <div className="overflow-hidden rounded-3xl border-2 border-[#C9A44C]/40 bg-[#121212] shadow-[0_30px_80px_-24px_rgba(201,164,76,0.28)]">
               <div className="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
                 <div className="flex justify-center lg:col-span-5">
@@ -621,8 +621,8 @@ export function App() {
         <SynapseBridge variant={7} />
 
         {/* 7. SEÇÃO — PERGUNTAS FREQUENTES */}
-        <section id="faq" className="reveal-section py-20 sm:py-24">
-          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <section id="faq" className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
+          <div className="mx-auto max-w-4xl rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16">
             <div className="text-center">
               <p className="font-serif text-sm font-semibold tracking-[0.22em] text-[#C9A44C] uppercase">
                 Tire suas dúvidas
