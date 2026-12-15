@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090909;
+  --color-obsidian-elevated: #121212;
+  --color-graphite: #252525;
+  --color-gold: #C9A44C;
+  --color-gold-light: #E5C76B;
+  --color-gold-bright: #F3D98B;
+  --color-ivory: #F7F6F2;
+  --color-ash: #B5B2A8;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #F7F6F2;
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid #E5C76B;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle gold radial glow & editorial hairlines */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 76, 0.45), transparent);
+  height: 1px;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #F3D98B 0%, #C9A44C 55%, #A68232 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #F0D47E 0%, #C9A44C 100%);
+  color: #090909;
+  box-shadow: 0 10px 30px -10px rgba(201, 164, 76, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.22s cubic-bezier(0.2, 0, 0, 1), filter 0.22s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 38px -10px rgba(229, 199, 107, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* 3D Book Mockup */
+.book-stage {
+  perspective: 1400px;
+}
+
+.book-3d {
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(4deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-stage:hover .book-3d {
+  transform: rotateY(-8deg) rotateX(1deg) translateY(-4px);
+}
+
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(-90deg) translateX(-34px);
+  background: linear-gradient(90deg, #0b0b0b 0%, #1c1c1c 40%, #2a2416 85%, #C9A44C 100%);
+  border-left: 1px solid rgba(201, 164, 76, 0.3);
+}
+
+.book-pages-edge {
+  position: absolute;
+  top: 3px;
+  right: -12px;
+  width: 14px;
+  height: calc(100% - 6px);
+  transform-origin: left center;
+  transform: rotateY(72deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #d9d5ca 0px,
+    #d9d5ca 1px,
+    #b7b2a6 2px
+  );
+  border-radius: 0 2px 2px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-3d,
+  .btn-gold {
+    transition: none;
+  }
+  .book-stage:hover .book-3d {
+    transform: rotateY(-18deg) rotateX(4deg);
+  }
+}
