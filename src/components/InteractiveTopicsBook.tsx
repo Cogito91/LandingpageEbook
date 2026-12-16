@@ -51,7 +51,13 @@ interface InteractiveTopicsBookProps {
 export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
   const bookContainerRef = useRef<HTMLDivElement | null>(null);
   const flipInstanceRef = useRef<PageFlip | null>(null);
+  const gripStartRef = useRef<{ active: boolean; x: number; dir: 'next' | 'prev' }>({
+    active: false,
+    x: 0,
+    dir: 'next',
+  });
   const [currentPage, setCurrentPage] = useState(0);
+  const [isGripping, setIsGripping] = useState(false);
   const totalPages = topics.length + 2; // Page 0: Índice, Pages 1..10: Pilares, Page 11: Contracapa
 
   useEffect(() => {
@@ -99,6 +105,62 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
   const goToTopic = (topicIdx: number) => {
     // Page 0 = Índice, Page 1 = Pilar 01 ... Page 10 = Pilar 10
     flipInstanceRef.current?.flip(topicIdx + 1, 'top');
+  };
+
+  const getBookPos = (clientX: number, clientY: number) => {
+    const distEl = flipInstanceRef.current?.getUI()?.getDistElement() ?? bookContainerRef.current;
+    if (!distEl) return { x: 0, y: 0 };
+    const rect = distEl.getBoundingClientRect();
+    return {
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+    };
+  };
+
+  const onGripPointerDown = (dir: 'next' | 'prev') => (e: React.PointerEvent<HTMLDivElement>) => {
+    const pf = flipInstanceRef.current;
+    if (!pf) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    gripStartRef.current = { active: true, x: e.clientX, dir };
+    setIsGripping(true);
+    const pos = getBookPos(e.clientX, e.clientY);
+    pf.startUserTouch(pos);
+  };
+
+  const onGripPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!gripStartRef.current.active) return;
+    const pf = flipInstanceRef.current;
+    if (!pf) return;
+    e.preventDefault();
+    const pos = getBookPos(e.clientX, e.clientY);
+    pf.userMove(pos, true);
+  };
+
+  const onGripPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!gripStartRef.current.active) return;
+    const { x: startX, dir } = gripStartRef.current;
+    gripStartRef.current.active = false;
+    setIsGripping(false);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    const pf = flipInstanceRef.current;
+    if (!pf) return;
+    const dx = e.clientX - startX;
+    const pos = getBookPos(e.clientX, e.clientY);
+
+    // Se arrastou pelo menos 32px na direção certa (ou tocou rápido), completa a virada fluidamente
+    if (dir === 'next' && (dx < -32 || Math.abs(dx) < 6)) {
+      pf.userStop(pos, true);
+      pf.flipNext('bottom');
+    } else if (dir === 'prev' && (dx > 32 || Math.abs(dx) < 6)) {
+      pf.userStop(pos, true);
+      pf.flipPrev('bottom');
+    } else {
+      pf.userStop(pos);
+    }
   };
 
   return (
@@ -166,8 +228,7 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center justify-between border-t border-[#E4DFD3] pt-2 text-[10px] text-[#7A7469] sm:text-[11px]">
-                <span>Hackeando o Aprendizado</span>
+              <div className="mt-2 flex items-center justify-center border-t border-[#E4DFD3] pt-2 text-[10px] text-[#7A7469] sm:text-[11px]">
                 <span className="font-semibold">Pág. 01</span>
               </div>
             </div>
@@ -221,8 +282,7 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#E4DFD3] pt-2 text-[10px] text-[#7A7469] sm:text-[11px]">
-                  <span>Manual do Estudo Ativo</span>
+                <div className="mt-3 flex items-center justify-center border-t border-[#E4DFD3] pt-2 text-[10px] text-[#7A7469] sm:text-[11px]">
                   <span className="font-semibold">
                     Pág. {String(topic.id + 1).padStart(2, '0')}
                   </span>
@@ -263,6 +323,47 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
             </div>
           </div>
         </div>
+
+        {/* Zona tátil dedicada no canto inferior direito (ao lado do número da página) para arraste fluido */}
+        {currentPage < totalPages - 1 && (
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Segure e arraste para virar para a próxima página"
+            onPointerDown={onGripPointerDown('next')}
+            onPointerMove={onGripPointerMove}
+            onPointerUp={onGripPointerUp}
+            onPointerCancel={onGripPointerUp}
+            style={{ touchAction: 'none' }}
+            className={`absolute right-3 bottom-3 z-30 flex h-9 items-center gap-1.5 rounded-tl-xl rounded-br-xl border border-[#C9A44C]/65 bg-gradient-to-tl from-[#E5C76B]/30 via-[#FAF4E4] to-[#FAF4E4] px-2.5 text-[11px] font-bold text-[#7B5D19] shadow-md select-none sm:right-6 sm:bottom-6 ${
+              isGripping ? 'scale-95 cursor-grabbing ring-2 ring-[#C9A44C]' : 'cursor-grab'
+            }`}
+          >
+            <Hand className="h-3.5 w-3.5 text-[#9E7B2F]" aria-hidden="true" />
+            <span>Arraste</span>
+            <ChevronRight className="h-3.5 w-3.5 text-[#9E7B2F]" aria-hidden="true" />
+          </div>
+        )}
+
+        {/* Zona tátil dedicada no canto inferior esquerdo para voltar a página */}
+        {currentPage > 0 && (
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Segure e arraste para voltar à página anterior"
+            onPointerDown={onGripPointerDown('prev')}
+            onPointerMove={onGripPointerMove}
+            onPointerUp={onGripPointerUp}
+            onPointerCancel={onGripPointerUp}
+            style={{ touchAction: 'none' }}
+            className={`absolute bottom-3 left-3 z-30 flex h-9 items-center gap-1 rounded-tr-xl rounded-bl-xl border border-[#C9A44C]/45 bg-[#FAF4E4]/95 px-2.5 text-[11px] font-semibold text-[#7B5D19] shadow-sm select-none sm:bottom-6 sm:left-6 ${
+              isGripping ? 'scale-95 cursor-grabbing' : 'cursor-grab'
+            }`}
+          >
+            <ChevronLeft className="h-3.5 w-3.5 text-[#9E7B2F]" aria-hidden="true" />
+            <span>Voltar</span>
+          </div>
+        )}
       </div>
 
       {/* Controles complementares */}

@@ -10,6 +10,10 @@ declare module 'page-flip' {
     flip(pageNum: number, corner?: 'top' | 'bottom'): void;
     getCurrentPageIndex(): number;
     getPageCount(): number;
+    startUserTouch(pos: { x: number; y: number }): void;
+    userMove(pos: { x: number; y: number }, isTouch: boolean): void;
+    userStop(pos: { x: number; y: number }, isCancel?: boolean): void;
+    getUI(): { getDistElement(): HTMLElement };
     destroy(): void;
   }
 }
