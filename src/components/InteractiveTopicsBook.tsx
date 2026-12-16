@@ -313,14 +313,14 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
       </div>
 
       {/* Palco da Revista Editorial Preta & Dourada */}
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[#C9A44C]/35 bg-[#09090B] p-2.5 shadow-[0_32px_90px_-20px_rgba(201,164,76,0.18)] sm:p-6">
+      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border-[3px] border-[#E5C76B]/80 bg-[#09090B] p-2.5 shadow-[0_0_52px_-10px_rgba(229,199,107,0.42)] sm:p-6">
         <div
           ref={bookContainerRef}
           className="mx-auto w-full select-none"
           style={{ touchAction: 'pan-y' }}
         >
           {/* PÁGINA 1: ÍNDICE DO MÉTODO */}
-          <div className="magazine-page relative overflow-hidden border-r border-[#C9A44C]/25 bg-gradient-to-br from-[#17140E] via-[#111013] to-[#0B0B0E] p-4 text-[#F7F6F2] sm:p-7">
+          <div className="magazine-page relative overflow-hidden border-2 border-[#C9A44C]/45 bg-gradient-to-br from-[#19150E] via-[#111013] to-[#0B0B0E] p-4 text-[#F7F6F2] shadow-[inset_0_0_32px_rgba(201,164,76,0.08)] sm:p-7">
             <div className="flex h-full flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between border-b border-[#C9A44C]/20 pb-2">
@@ -379,7 +379,7 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
           {topics.map((topic) => (
             <div
               key={topic.id}
-              className="magazine-page relative overflow-hidden border-x border-[#C9A44C]/25 bg-gradient-to-br from-[#17140E] via-[#111013] to-[#0B0B0E] p-4 text-[#F7F6F2] sm:p-7"
+              className="magazine-page relative overflow-hidden border-2 border-[#C9A44C]/45 bg-gradient-to-br from-[#19150E] via-[#111013] to-[#0B0B0E] p-4 text-[#F7F6F2] shadow-[inset_0_0_32px_rgba(201,164,76,0.08)] sm:p-7"
             >
               {/* Vinco sombreado da lombada central */}
               <div
@@ -434,7 +434,7 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
           ))}
 
           {/* PÁGINA 12: CONTRACAPA EDITORIAL */}
-          <div className="magazine-page relative overflow-hidden border-l border-[#C9A44C]/25 bg-gradient-to-br from-[#19150D] via-[#111013] to-[#09090B] p-6 text-[#F7F6F2] sm:p-8">
+          <div className="magazine-page relative overflow-hidden border-2 border-[#C9A44C]/45 bg-gradient-to-br from-[#1B160E] via-[#111013] to-[#09090B] p-6 text-[#F7F6F2] shadow-[inset_0_0_32px_rgba(201,164,76,0.08)] sm:p-8">
             <div className="flex h-full flex-col items-center justify-between text-center">
               <div className="w-full border-b border-[#C9A44C]/20 pb-3 text-right text-[11px] font-semibold text-[#C9A44C]">
                 FIM DA PRÉVIA

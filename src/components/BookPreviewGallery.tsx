@@ -171,7 +171,7 @@ export function BookPreviewGallery() {
             </div>
 
             {/* Demonstração interativa com 3 Flashcards 3D */}
-            <div className="rounded-2xl border-2 border-[#C9A44C]/30 bg-gradient-to-b from-[#17140D] to-[#111111] p-5">
+            <div className="rounded-2xl border-[3px] border-[#E5C76B]/75 bg-gradient-to-b from-[#1E180E] via-[#13110D] to-[#0D0D10] p-5 shadow-[0_0_42px_-10px_rgba(229,199,107,0.45)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold tracking-[0.18em] text-[#E5C76B] uppercase">
                   Experimente a Evocação Ativa
@@ -185,11 +185,11 @@ export function BookPreviewGallery() {
               <div className="relative mt-3" style={{ perspective: '1200px' }}>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-3 top-2 -bottom-2 rounded-xl border border-[#C9A44C]/15 bg-[#0D0D0F]"
+                  className="pointer-events-none absolute inset-x-3 top-2 -bottom-2 rounded-xl border-2 border-[#C9A44C]/35 bg-[#12100C]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-1.5 top-1 -bottom-1 rounded-xl border border-[#C9A44C]/25 bg-[#0B0B0D]"
+                  className="pointer-events-none absolute inset-x-1.5 top-1 -bottom-1 rounded-xl border-2 border-[#C9A44C]/50 bg-[#0F0E0B]"
                 />
 
                 <button
@@ -204,7 +204,7 @@ export function BookPreviewGallery() {
                 >
                   {/* Frente do Card */}
                   <div
-                    className="flex min-h-[172px] w-full flex-col justify-between rounded-xl border border-[#C9A44C]/35 bg-[#09090B] p-4 shadow-lg"
+                    className="flex min-h-[172px] w-full flex-col justify-between rounded-xl border-[3px] border-[#E5C76B] bg-gradient-to-br from-[#18140C] via-[#0E0D0A] to-[#09090B] p-4 shadow-[0_0_26px_-4px_rgba(229,199,107,0.42)]"
                     style={{ backfaceVisibility: 'hidden' }}
                   >
                     <div className="flex items-center justify-between text-[11px] font-semibold text-[#B5B2A8]">
@@ -226,7 +226,7 @@ export function BookPreviewGallery() {
 
                   {/* Verso do Card */}
                   <div
-                    className="absolute inset-0 flex min-h-[172px] w-full flex-col justify-between rounded-xl border border-[#1EE88A]/45 bg-gradient-to-br from-[#0E1612] via-[#0B0D0C] to-[#09090B] p-4 shadow-lg"
+                    className="absolute inset-0 flex min-h-[172px] w-full flex-col justify-between rounded-xl border-[3px] border-[#1EE88A] bg-gradient-to-br from-[#101D17] via-[#0B100E] to-[#09090B] p-4 shadow-[0_0_26px_-4px_rgba(30,232,138,0.42)]"
                     style={{
                       backfaceVisibility: 'hidden',
                       transform: 'rotateY(180deg)',
