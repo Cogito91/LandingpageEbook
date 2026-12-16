@@ -242,10 +242,15 @@ export function BookPreviewGallery() {
 
           {/* Demonstração interativa com 3 Flashcards 3D */}
           <div className="rounded-2xl border-[3px] border-[#E5C76B]/75 bg-gradient-to-b from-[#1E180E] via-[#13110D] to-[#0D0D10] p-5 shadow-[0_0_42px_-10px_rgba(229,199,107,0.45)]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold tracking-[0.18em] text-[#E5C76B] uppercase">
-                Experimente na Prática
-              </span>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h3 className="font-serif text-xl font-bold text-white sm:text-2xl">
+                  Flashcards
+                </h3>
+                <span className="mt-0.5 block text-xs font-bold tracking-[0.18em] text-[#E5C76B] uppercase">
+                  Experimente na Prática
+                </span>
+              </div>
               <span className="rounded-full border border-[#C9A44C]/30 bg-[#C9A44C]/10 px-2 py-0.5 text-[10px] font-bold text-[#E5C76B]">
                 {cardIndex + 1} / {DEMO_FLASHCARDS.length}
               </span>
