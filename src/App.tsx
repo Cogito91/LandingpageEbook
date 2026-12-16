@@ -260,20 +260,10 @@ export function App() {
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                 ESTUDAR POR HORAS NÃO SIGNIFICA APRENDER.
               </h2>
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#B5B2A8] sm:text-lg">
-                <p>
-                  Você se dedica, lê, assiste a aulas e tenta memorizar conteúdos, mas sente que
-                  esquece boa parte do que estudou?
-                </p>
-                <p className="font-medium text-[#F7F6F2]">
-                  O problema pode estar na maneira como você aprende.
-                </p>
-                <p>
-                  Estudar de forma passiva nem sempre produz os resultados esperados. É possível
-                  desenvolver estratégias mais eficientes, utilizando conhecimentos sobre memória,
-                  atenção e aprendizagem.
-                </p>
-              </div>
+              <p className="mt-4 text-base leading-relaxed text-[#B5B2A8] sm:text-lg">
+                Você lê, assiste a aulas e esquece quase tudo? O problema não é falta de esforço —
+                é estudar de forma passiva em vez de ativar memória e atenção.
+              </p>
             </div>
 
             {/* Comparativo Visual: Estudo Passivo vs Estudo Ativo */}
@@ -433,28 +423,23 @@ export function App() {
                 {PRODUCT_CONFIG.subtitle} — {PRODUCT_CONFIG.promise}
               </p>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#B5B2A8]">
-                <p>
-                  O <strong className="text-white">Manual do Estudo Ativo</strong> foi desenvolvido
-                  para quem deseja transformar sua maneira de estudar, compreender melhor os
-                  processos de aprendizagem e utilizar estratégias que favoreçam a memorização e a
-                  construção do conhecimento.
-                </p>
-                <p className="text-lg font-semibold text-[#F7F6F2]">
-                  Não se trata apenas de estudar mais, mas de aprender melhor.
-                </p>
-              </div>
+              <p className="mt-5 text-base leading-relaxed text-[#B5B2A8]">
+                Um guia direto para transformar sua rotina de estudos com estratégias práticas de
+                memorização e compreensão.{' '}
+                <strong className="text-[#F7F6F2]">
+                  Não estude apenas mais — aprenda de maneira mais inteligente.
+                </strong>
+              </p>
 
-              {/* Especificações de leitura (Seção 9 do briefing) */}
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {/* Especificações de leitura */}
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
                   <div className="flex items-center gap-2.5 text-sm font-bold text-white">
                     <FileText className="h-4 w-4 text-[#C9A44C]" aria-hidden="true" />
-                    <span>Formato Digital PDF ({PRODUCT_CONFIG.pagesCount} páginas)</span>
+                    <span>PDF Digital ({PRODUCT_CONFIG.pagesCount} páginas)</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B5B2A8]">
-                    Leitura simples em celular, tablet ou computador com qualquer leitor de PDF
-                    padrão.
+                  <p className="mt-1.5 text-xs text-[#B5B2A8]">
+                    Leitura imediata no celular, tablet ou computador.
                   </p>
                 </div>
 
@@ -463,22 +448,20 @@ export function App() {
                     <Tablet className="h-4 w-4 text-[#C9A44C]" aria-hidden="true" />
                     <span>Compatível com Kindle</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B5B2A8]">
-                    Envie o PDF para seu Kindle respeitando as características do formato (edição
-                    EPUB prevista futuramente).
+                  <p className="mt-1.5 text-xs text-[#B5B2A8]">
+                    Envie via Send to Kindle para ler em qualquer lugar.
                   </p>
                 </div>
               </div>
 
-              {/* Sobre o Autor (fatos verificados do livro) */}
-              <div className="mt-8 rounded-xl border border-[#C9A44C]/25 bg-[#141310] p-5">
+              {/* Sobre o Autor */}
+              <div className="mt-6 rounded-xl border border-[#C9A44C]/25 bg-[#141310] p-4">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#C9A44C] uppercase">
-                  Sobre o Autor
+                  Autor
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#B5B2A8]">
-                  <strong className="text-white">{PRODUCT_CONFIG.author}</strong> é professor há
-                  mais de uma década, formador de professores, especialista em Neuroeducação e
-                  Educação 4.0 e pesquisador independente nas áreas de neurociência, memória e
+                <p className="mt-1.5 text-sm text-[#B5B2A8]">
+                  <strong className="text-white">{PRODUCT_CONFIG.author}</strong> — professor há
+                  mais de 10 anos, especialista em Neuroeducação e pesquisador em memória e
                   aprendizagem.
                 </p>
               </div>
