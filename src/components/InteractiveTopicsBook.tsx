@@ -151,15 +151,22 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
     const dx = e.clientX - startX;
     const pos = getBookPos(e.clientX, e.clientY);
 
-    // Se arrastou pelo menos 32px na direção certa (ou tocou rápido), completa a virada fluidamente
-    if (dir === 'next' && (dx < -32 || Math.abs(dx) < 6)) {
+    // Se arrastou pelo menos 24px na direção certa, empurra o ponto final além da dobra para o StPageFlip concluir a virada nativa; se foi toque rápido (< 6px), usa flipNext/flipPrev
+    if (dir === 'next' && dx < -24) {
+      pf.userMove({ x: -200, y: pos.y }, true);
+      pf.userStop(pos, false);
+    } else if (dir === 'prev' && dx > 24) {
+      const distW = flipInstanceRef.current?.getUI()?.getDistElement()?.clientWidth ?? 400;
+      pf.userMove({ x: distW + 200, y: pos.y }, true);
+      pf.userStop(pos, false);
+    } else if (dir === 'next' && Math.abs(dx) < 6) {
       pf.userStop(pos, true);
       pf.flipNext('bottom');
-    } else if (dir === 'prev' && (dx > 32 || Math.abs(dx) < 6)) {
+    } else if (dir === 'prev' && Math.abs(dx) < 6) {
       pf.userStop(pos, true);
       pf.flipPrev('bottom');
     } else {
-      pf.userStop(pos);
+      pf.userStop(pos, false);
     }
   };
 
