@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Eye, RotateCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, RotateCw } from 'lucide-react';
 
 import figEbbinghaus from '../assets/pages/fig-ebbinghaus.png';
 import figFlashcard from '../assets/pages/fig-flashcard.png';
@@ -40,11 +40,40 @@ const BOOK_FIGURES: BookFigurePreview[] = [
   },
 ];
 
+const DEMO_FLASHCARDS = [
+  {
+    id: 1,
+    tag: 'Ilusão de Competência',
+    front: 'Por que reler um texto grifado várias vezes costuma falhar na hora da prova?',
+    back: 'Porque gera apenas familiaridade visual, sem forçar o cérebro a buscar a informação na memória.',
+  },
+  {
+    id: 2,
+    tag: 'Momento da Revisão',
+    front: 'Qual é o instante mais eficiente para revisar um conteúdo recém-estudado?',
+    back: 'Logo antes de a memória começar a apagar — quando o esforço leve fortalece a conexão neural.',
+  },
+  {
+    id: 3,
+    tag: 'Compreensão Real',
+    front: 'O que acontece quando você tenta explicar um tema com suas próprias palavras?',
+    back: 'Seu cérebro expõe lacunas ocultas na hora e consolida o raciocínio na memória duradoura.',
+  },
+] as const;
+
 export function BookPreviewGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
   const currentFigure = BOOK_FIGURES[activeIndex];
+  const currentCard = DEMO_FLASHCARDS[cardIndex];
+
+  const switchCard = (nextIdx: number) => {
+    const bounded = (nextIdx + DEMO_FLASHCARDS.length) % DEMO_FLASHCARDS.length;
+    setIsFlipped(false);
+    setCardIndex(bounded);
+  };
 
   return (
     <section
@@ -141,41 +170,123 @@ export function BookPreviewGallery() {
               </div>
             </div>
 
-            {/* Demonstração rápida de Active Recall */}
+            {/* Demonstração interativa com 3 Flashcards 3D */}
             <div className="rounded-2xl border-2 border-[#C9A44C]/30 bg-gradient-to-b from-[#17140D] to-[#111111] p-5">
-              <span className="text-xs font-bold tracking-[0.18em] text-[#E5C76B] uppercase">
-                Experimente a Evocação Ativa
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold tracking-[0.18em] text-[#E5C76B] uppercase">
+                  Experimente a Evocação Ativa
+                </span>
+                <span className="rounded-full border border-[#C9A44C]/30 bg-[#C9A44C]/10 px-2 py-0.5 text-[10px] font-bold text-[#E5C76B]">
+                  {cardIndex + 1} / {DEMO_FLASHCARDS.length}
+                </span>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setIsFlipped((f) => !f)}
-                className="mt-3 flex min-h-[155px] w-full cursor-pointer flex-col justify-between rounded-xl border border-white/15 bg-[#090909] p-4 text-left transition-all hover:border-[#E5C76B]"
-              >
-                <div className="flex items-center justify-between text-[11px] font-semibold text-[#B5B2A8]">
-                  <span>Conceito-chave</span>
-                  <span
-                    className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
-                      isFlipped
-                        ? 'bg-[#1EE88A]/20 text-[#6FF5B5]'
-                        : 'bg-[#C9A44C]/20 text-[#E5C76B]'
-                    }`}
+              {/* Pilha 3D de flashcards com giro 180° */}
+              <div className="relative mt-3" style={{ perspective: '1200px' }}>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 top-2 -bottom-2 rounded-xl border border-[#C9A44C]/15 bg-[#0D0D0F]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-1.5 top-1 -bottom-1 rounded-xl border border-[#C9A44C]/25 bg-[#0B0B0D]"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setIsFlipped((f) => !f)}
+                  className="relative block min-h-[172px] w-full cursor-pointer text-left"
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                    transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                >
+                  {/* Frente do Card */}
+                  <div
+                    className="flex min-h-[172px] w-full flex-col justify-between rounded-xl border border-[#C9A44C]/35 bg-[#09090B] p-4 shadow-lg"
+                    style={{ backfaceVisibility: 'hidden' }}
                   >
-                    {isFlipped ? 'Verso • Resposta' : 'Frente • Pergunta'}
-                  </span>
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#B5B2A8]">
+                      <span>{currentCard.tag}</span>
+                      <span className="rounded bg-[#C9A44C]/20 px-2 py-0.5 text-[10px] font-bold text-[#E5C76B] uppercase">
+                        Frente • Pergunta
+                      </span>
+                    </div>
+
+                    <p className="my-2.5 text-sm leading-relaxed font-semibold text-white">
+                      {currentCard.front}
+                    </p>
+
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5C76B]">
+                      <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      Clique para virar e testar
+                    </span>
+                  </div>
+
+                  {/* Verso do Card */}
+                  <div
+                    className="absolute inset-0 flex min-h-[172px] w-full flex-col justify-between rounded-xl border border-[#1EE88A]/45 bg-gradient-to-br from-[#0E1612] via-[#0B0D0C] to-[#09090B] p-4 shadow-lg"
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      transform: 'rotateY(180deg)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#B5B2A8]">
+                      <span>{currentCard.tag}</span>
+                      <span className="rounded bg-[#1EE88A]/20 px-2 py-0.5 text-[10px] font-bold text-[#6FF5B5] uppercase">
+                        Verso • Resposta
+                      </span>
+                    </div>
+
+                    <p className="my-2.5 text-sm leading-relaxed font-medium text-[#F7F6F2]">
+                      {currentCard.back}
+                    </p>
+
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6FF5B5]">
+                      <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      Clique para voltar à pergunta
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Navegação entre os 3 flashcards */}
+              <div className="mt-4 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => switchCard(cardIndex - 1)}
+                  aria-label="Flashcard anterior"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 bg-[#0D0D0F] px-2.5 py-1.5 text-xs font-semibold text-[#B5B2A8] transition-colors hover:border-[#C9A44C]/50 hover:text-white"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Anterior</span>
+                </button>
+
+                <div className="flex items-center gap-1.5">
+                  {DEMO_FLASHCARDS.map((card, idx) => (
+                    <button
+                      key={card.id}
+                      type="button"
+                      onClick={() => switchCard(idx)}
+                      aria-label={`Ir para flashcard ${idx + 1}`}
+                      className={`h-2 cursor-pointer rounded-full transition-all ${
+                        idx === cardIndex ? 'w-5 bg-[#E5C76B]' : 'w-2 bg-white/20 hover:bg-white/40'
+                      }`}
+                    />
+                  ))}
                 </div>
 
-                <p className="my-2.5 text-sm leading-relaxed font-semibold text-white">
-                  {!isFlipped
-                    ? 'Por que reler um texto grifado várias vezes costuma falhar na hora da prova?'
-                    : 'Porque gera apenas familiaridade visual (Ilusão de Competência), sem forçar o cérebro a buscar a informação na memória.'}
-                </p>
-
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5C76B]">
-                  <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  {isFlipped ? 'Voltar para a pergunta' : 'Clique para virar o cartão'}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => switchCard(cardIndex + 1)}
+                  aria-label="Próximo flashcard"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C9A44C]/40 bg-[#C9A44C]/15 px-2.5 py-1.5 text-xs font-semibold text-[#E5C76B] transition-colors hover:bg-[#C9A44C] hover:text-[#090909]"
+                >
+                  <span>Próximo</span>
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
