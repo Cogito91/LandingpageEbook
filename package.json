@@ -12,6 +12,7 @@
     "@gsap/react": "^2.1.2",
     "gsap": "^3.12.7",
     "lucide-react": "^0.475.0",
+    "page-flip": "^2.0.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.187.0"
