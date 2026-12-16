@@ -62,23 +62,23 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
     if (pages.length === 0) return;
 
     const pageFlip = new PageFlip(container, {
-      width: 460,
+      width: 340,
       height: 540,
       size: 'stretch',
-      minWidth: 270,
-      maxWidth: 500,
-      minHeight: 370,
-      maxHeight: 560,
+      minWidth: 200,
+      maxWidth: 480,
+      minHeight: 440,
+      maxHeight: 600,
       drawShadow: true,
       maxShadowOpacity: 0.45,
-      flippingTime: 950,
+      flippingTime: 900,
       usePortrait: true,
       startZIndex: 10,
       autoSize: true,
       showCover: false,
       mobileScrollSupport: true,
       swipeDistance: 25,
-      clickEventForward: true,
+      clickEventForward: false,
     });
 
     pageFlip.loadFromHTML(pages);
@@ -110,49 +110,55 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
       </div>
 
       {/* Palco da Revista Branca Aberta (2 páginas com divisória central e dobra real) */}
-      <div className="relative mx-auto max-w-5xl rounded-2xl bg-[#191714] p-3 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] ring-1 ring-[#C9A44C]/30 sm:p-6">
+      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-[#191714] p-2.5 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] ring-1 ring-[#C9A44C]/30 sm:p-6">
         <div
           ref={bookContainerRef}
           className="mx-auto w-full select-none"
           style={{ touchAction: 'pan-y' }}
         >
           {/* PÁGINA 1: ÍNDICE DO MÉTODO */}
-          <div className="magazine-page relative overflow-hidden border-r border-[#E4DFD3] bg-[#FAF8F3] p-6 text-[#18181B] shadow-inner sm:p-8">
+          <div className="magazine-page relative overflow-hidden border-r border-[#E4DFD3] bg-[#FAF8F3] p-4 text-[#18181B] shadow-inner sm:p-7">
             <div className="flex h-full flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between border-b border-[#D8D1C2] pb-3">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-[#9E7B2F] uppercase">
+                <div className="flex items-center justify-between border-b border-[#D8D1C2] pb-2">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#9E7B2F] uppercase sm:text-[11px]">
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     Manual do Estudo Ativo
                   </span>
-                  <span className="text-[11px] font-semibold text-[#716C62]">SUMÁRIO</span>
+                  <span className="text-[10px] font-semibold text-[#716C62] sm:text-[11px]">
+                    SUMÁRIO
+                  </span>
                 </div>
 
-                <h3 className="mt-4 font-serif text-2xl font-bold text-[#141416]">
+                <h3 className="mt-2.5 font-serif text-xl font-bold text-[#141416] sm:mt-3 sm:text-2xl">
                   Índice do Método
                 </h3>
-                <p className="mt-1 text-xs text-[#5E5A52]">
-                  Clique em qualquer pilar ou arraste a página para folhear.
+                <p className="mt-0.5 text-[11px] text-[#5E5A52] sm:text-xs">
+                  Toque em um pilar ou arraste a página para folhear.
                 </p>
 
-                <div className="mt-4 space-y-1.5">
+                <div className="mt-2 grid grid-cols-1 gap-1 sm:mt-3 sm:gap-1.5">
                   {topics.map((t, idx) => (
                     <button
                       key={t.id}
                       type="button"
-                      onClick={() => goToTopic(idx)}
-                      className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-[#E7E1D3] bg-white/80 px-3 py-1.5 text-left transition-colors hover:border-[#C9A44C] hover:bg-[#F5EFE0]"
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goToTopic(idx);
+                      }}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-md border border-[#E7E1D3] bg-white/85 px-2.5 py-0.5 text-left transition-colors hover:border-[#C9A44C] hover:bg-[#F5EFE0] sm:rounded-lg sm:px-3 sm:py-1.5"
                     >
-                      <span className="flex items-center gap-2.5 truncate">
-                        <span className="text-xs font-extrabold text-[#9E7B2F]">
+                      <span className="flex items-center gap-2 truncate">
+                        <span className="text-[11px] font-extrabold text-[#9E7B2F] sm:text-xs">
                           {String(t.id).padStart(2, '0')}
                         </span>
-                        <span className="truncate text-xs font-semibold text-[#1E1D1B] sm:text-[13px]">
+                        <span className="truncate text-[11px] font-semibold text-[#1E1D1B] sm:text-[13px]">
                           {t.title}
                         </span>
                       </span>
                       <ChevronRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#9E7B2F]/70"
+                        className="h-3 w-3 shrink-0 text-[#9E7B2F]/70 sm:h-3.5 sm:w-3.5"
                         aria-hidden="true"
                       />
                     </button>
@@ -160,7 +166,7 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-[#E4DFD3] pt-2.5 text-[11px] text-[#7A7469]">
+              <div className="mt-2 flex items-center justify-between border-t border-[#E4DFD3] pt-2 text-[10px] text-[#7A7469] sm:text-[11px]">
                 <span>Hackeando o Aprendizado</span>
                 <span className="font-semibold">Pág. 01</span>
               </div>
@@ -171,7 +177,7 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
           {topics.map((topic) => (
             <div
               key={topic.id}
-              className="magazine-page relative overflow-hidden border-x border-[#E4DFD3] bg-[#FAF8F3] p-6 text-[#18181B] sm:p-8"
+              className="magazine-page relative overflow-hidden border-x border-[#E4DFD3] bg-[#FAF8F3] p-4 text-[#18181B] sm:p-7"
             >
               {/* Vinco sutil da lombada na borda */}
               <div
@@ -181,41 +187,41 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
 
               <div className="flex h-full flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#E4DFD3] pb-3">
-                    <span className="inline-flex items-center rounded-full border border-[#C9A44C]/50 bg-[#F4EEDB] px-3 py-0.5 text-[11px] font-bold tracking-[0.16em] text-[#8A6920] uppercase">
+                  <div className="flex items-center justify-between border-b border-[#E4DFD3] pb-2.5">
+                    <span className="inline-flex items-center rounded-full border border-[#C9A44C]/50 bg-[#F4EEDB] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] text-[#8A6920] uppercase sm:px-3 sm:text-[11px]">
                       Pilar {String(topic.id).padStart(2, '0')} de{' '}
                       {String(topics.length).padStart(2, '0')}
                     </span>
 
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C9A44C]/40 bg-[#F6F1E2]">
-                      <TopicIcon name={topic.icon} className="h-5 w-5 text-[#9E7B2F]" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C9A44C]/40 bg-[#F6F1E2] sm:h-10 sm:w-10">
+                      <TopicIcon name={topic.icon} className="h-4 w-4 text-[#9E7B2F] sm:h-5 sm:w-5" />
                     </div>
                   </div>
 
-                  <p className="mt-6 font-serif text-4xl font-bold text-[#E6DEC8]">
+                  <p className="mt-3 font-serif text-3xl font-bold text-[#E6DEC8] sm:mt-5 sm:text-4xl">
                     {String(topic.id).padStart(2, '0')}
                   </p>
 
-                  <h3 className="mt-2 font-serif text-2xl leading-snug font-bold text-[#141416] sm:text-3xl">
+                  <h3 className="mt-1 font-serif text-xl leading-snug font-bold text-[#141416] sm:mt-2 sm:text-2xl">
                     {topic.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#423F39] sm:text-base">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#423F39] sm:mt-3 sm:text-base">
                     {topic.description}
                   </p>
 
-                  <div className="mt-6 rounded-xl border border-[#DFD5BC] bg-white p-4 shadow-sm">
-                    <p className="text-[11px] font-bold tracking-[0.18em] text-[#9E7B2F] uppercase">
+                  <div className="mt-4 rounded-xl border border-[#DFD5BC] bg-white p-3 shadow-sm sm:mt-5 sm:p-4">
+                    <p className="text-[10px] font-bold tracking-[0.18em] text-[#9E7B2F] uppercase sm:text-[11px]">
                       No Manual Completo
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#57534A] sm:text-sm">
+                    <p className="mt-1 text-xs leading-relaxed text-[#57534A] sm:text-sm">
                       Guia passo a passo com quadros visuais e aplicação direta na sua rotina de
                       estudos.
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#E4DFD3] pt-3 text-[11px] text-[#7A7469]">
+                <div className="mt-3 flex items-center justify-between border-t border-[#E4DFD3] pt-2 text-[10px] text-[#7A7469] sm:text-[11px]">
                   <span>Manual do Estudo Ativo</span>
                   <span className="font-semibold">
                     Pág. {String(topic.id + 1).padStart(2, '0')}
@@ -260,26 +266,26 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
       </div>
 
       {/* Controles complementares */}
-      <div className="mx-auto mt-5 flex max-w-5xl items-center justify-between px-2">
+      <div className="mx-auto mt-5 flex max-w-5xl items-center justify-between gap-2 px-1 sm:px-2">
         <button
           type="button"
           onClick={() => flipInstanceRef.current?.flipPrev('bottom')}
           disabled={currentPage === 0}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C9A44C]/50 hover:text-[#E5C76B] disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C9A44C]/50 hover:text-[#E5C76B] disabled:cursor-not-allowed disabled:opacity-35 sm:gap-1.5 sm:px-3.5"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Página anterior</span>
+          <span>Anterior</span>
         </button>
 
-        <span className="text-xs font-medium text-[#B5B2A8]">
-          Página {String(currentPage + 1).padStart(2, '0')} de {String(totalPages).padStart(2, '0')}
+        <span className="whitespace-nowrap text-xs font-medium text-[#B5B2A8]">
+          {String(currentPage + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
         </span>
 
         <button
           type="button"
           onClick={() => flipInstanceRef.current?.flipNext('bottom')}
           disabled={currentPage >= totalPages - 1}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#C9A44C]/50 bg-[#C9A44C]/15 px-3.5 py-2 text-xs font-semibold text-[#E5C76B] transition-colors hover:bg-[#C9A44C] hover:text-[#090909] disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#C9A44C]/50 bg-[#C9A44C]/15 px-3 py-2 text-xs font-semibold text-[#E5C76B] transition-colors hover:bg-[#C9A44C] hover:text-[#090909] disabled:cursor-not-allowed disabled:opacity-35 sm:gap-1.5 sm:px-3.5"
         >
           <span>Virar página</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
