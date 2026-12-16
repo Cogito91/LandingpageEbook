@@ -6,15 +6,12 @@ import {
   BookOpen,
   Brain,
   Check,
-  FileText,
   Lock,
   ShieldCheck,
   Smartphone,
-  Tablet,
   X,
 } from 'lucide-react';
 import {
-  BENEFITS,
   FAQ_ITEMS,
   HERO_DIFFERENTIALS,
   LEARNING_TOPICS,
@@ -38,7 +35,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function App() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [coverSide, setCoverSide] = useState<'front' | 'back'>('front');
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
 
   const formattedPrice = formatProductPrice(PRODUCT_CONFIG.price);
@@ -305,134 +301,6 @@ export function App() {
         <BookPreviewGallery />
 
         <SynapseBridge variant={4} />
-
-        {/* 4. SEÇÃO — APRESENTAÇÃO DO PRODUTO */}
-        <section className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16 lg:grid-cols-12">
-            {/* Mockup 3D com alternância frente/verso da capa original */}
-            <div className="flex flex-col items-center lg:col-span-5">
-              <BookMockup3D variant={coverSide} size="showcase" />
-              <div className="mt-8 inline-flex rounded-lg border border-white/10 bg-[#151515] p-1">
-                <button
-                  type="button"
-                  onClick={() => setCoverSide('front')}
-                  className={`cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${
-                    coverSide === 'front'
-                      ? 'bg-[#C9A44C] text-[#090909]'
-                      : 'text-[#B5B2A8] hover:text-white'
-                  }`}
-                >
-                  Capa Oficial
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCoverSide('back')}
-                  className={`cursor-pointer rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${
-                    coverSide === 'back'
-                      ? 'bg-[#C9A44C] text-[#090909]'
-                      : 'text-[#B5B2A8] hover:text-white'
-                  }`}
-                >
-                  Contracapa
-                </button>
-              </div>
-            </div>
-
-            {/* Detalhes do Produto e Leitura */}
-            <div className="lg:col-span-7">
-              <p className="font-serif text-sm font-semibold tracking-[0.22em] text-[#C9A44C] uppercase">
-                Apresentação do Produto
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                {PRODUCT_CONFIG.title}
-              </h2>
-              <p className="mt-1 font-serif text-xl italic text-[#E5C76B]">
-                {PRODUCT_CONFIG.subtitle} — {PRODUCT_CONFIG.promise}
-              </p>
-
-              <p className="mt-5 text-base leading-relaxed text-[#B5B2A8]">
-                Um guia direto para transformar sua rotina de estudos com estratégias práticas de
-                memorização e compreensão.{' '}
-                <strong className="text-[#F7F6F2]">
-                  Não estude apenas mais — aprenda de maneira mais inteligente.
-                </strong>
-              </p>
-
-              {/* Especificações de leitura */}
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
-                  <div className="flex items-center gap-2.5 text-sm font-bold text-white">
-                    <FileText className="h-4 w-4 text-[#C9A44C]" aria-hidden="true" />
-                    <span>PDF Digital ({PRODUCT_CONFIG.pagesCount} páginas)</span>
-                  </div>
-                  <p className="mt-1.5 text-xs text-[#B5B2A8]">
-                    Leitura imediata no celular, tablet ou computador.
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-white/10 bg-[#141414] p-4">
-                  <div className="flex items-center gap-2.5 text-sm font-bold text-white">
-                    <Tablet className="h-4 w-4 text-[#C9A44C]" aria-hidden="true" />
-                    <span>Compatível com Kindle</span>
-                  </div>
-                  <p className="mt-1.5 text-xs text-[#B5B2A8]">
-                    Envie via Send to Kindle para ler em qualquer lugar.
-                  </p>
-                </div>
-              </div>
-
-              {/* Sobre o Autor */}
-              <div className="mt-6 rounded-xl border border-[#C9A44C]/25 bg-[#141310] p-4">
-                <p className="text-xs font-semibold tracking-[0.18em] text-[#C9A44C] uppercase">
-                  Autor
-                </p>
-                <p className="mt-1.5 text-sm text-[#B5B2A8]">
-                  <strong className="text-white">{PRODUCT_CONFIG.author}</strong> — professor há
-                  mais de 10 anos, especialista em Neuroeducação e pesquisador em memória e
-                  aprendizagem.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <SynapseBridge variant={5} />
-
-        {/* 5. SEÇÃO — BENEFÍCIOS */}
-        <section className="reveal-section bg-[#090909] px-4 py-6 sm:px-6 sm:py-8">
-          <div className="mx-auto max-w-6xl rounded-3xl border-2 border-[#C9A44C]/35 bg-[#0D0D10]/90 px-5 py-12 shadow-[0_0_50px_-24px_rgba(201,164,76,0.2)] sm:px-8 sm:py-16">
-            <div className="max-w-2xl">
-              <p className="font-serif text-sm font-semibold tracking-[0.22em] text-[#C9A44C] uppercase">
-                Transformação Prática
-              </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                INVISTA NA SUA MANEIRA DE APRENDER.
-              </h2>
-            </div>
-
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {BENEFITS.map((benefit) => (
-                <div
-                  key={benefit.number}
-                  className="flex flex-col justify-between rounded-2xl border-2 border-white/[0.08] bg-[#121212] p-6 transition-colors hover:border-[#C9A44C]/40"
-                >
-                  <div>
-                    <span className="font-serif text-3xl font-bold text-[#C9A44C]">
-                      {benefit.number}
-                    </span>
-                    <h3 className="mt-4 text-lg font-bold text-white">{benefit.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#B5B2A8]">
-                      {benefit.description}
-                    </p>
-                  </div>
-                  <div className="gold-hairline mt-6" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <SynapseBridge variant={6} />
 
         {/* 6. SEÇÃO — OFERTA, COMPRA E AUTOMAÇÃO DA VENDA */}
         <section
