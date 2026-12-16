@@ -72,31 +72,16 @@ export function App() {
 
         gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((section) => {
           gsap.from(section, {
-            y: 28,
-            opacity: 0,
-            duration: 0.75,
+            y: 18,
+            duration: 0.6,
             ease: 'power2.out',
-            clearProps: 'transform,opacity',
+            clearProps: 'transform',
             scrollTrigger: {
               trigger: section,
-              start: 'top 84%',
+              start: 'top 96%',
               once: true,
             },
           });
-        });
-
-        gsap.from('.topic-card', {
-          y: 20,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.topics-grid',
-            start: 'top 82%',
-            once: true,
-          },
         });
       });
 

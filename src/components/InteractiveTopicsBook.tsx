@@ -44,6 +44,142 @@ function TopicIcon({ name, className }: { name: LearningTopic['icon']; className
   }
 }
 
+function PillarIllustration({ topicId }: { topicId: number }) {
+  return (
+    <div className="mt-3 overflow-hidden rounded-xl border border-[#DFD5BC] bg-white p-2.5 shadow-sm sm:mt-4 sm:p-3">
+      <svg
+        viewBox="0 0 280 92"
+        className="h-20 w-full sm:h-24"
+        role="img"
+        aria-label={`Ilustração conceitual do pilar ${topicId}`}
+      >
+        {topicId === 1 && (
+          <g fill="none" strokeLinecap="round">
+            <path d="M25 65 C75 20, 120 75, 165 35 C200 10, 230 55, 255 30" stroke="#C9A44C" strokeWidth="2.5" />
+            <path d="M35 30 C90 70, 145 15, 210 62 C230 75, 245 55, 260 65" stroke="#9E7B2F" strokeWidth="1.5" strokeDasharray="4 4" />
+            {[[25, 65], [95, 45], [165, 35], [210, 62], [255, 30]].map(([cx, cy], i) => (
+              <g key={i}>
+                <circle cx={cx} cy={cy} r="9" fill="#F4EEDB" stroke="#C9A44C" strokeWidth="1.5" />
+                <circle cx={cx} cy={cy} r="3.5" fill="#9E7B2F" />
+              </g>
+            ))}
+          </g>
+        )}
+        {topicId === 2 && (
+          <g>
+            {[
+              { x: 18, label: 'Trabalho', fill: '#F7F4EB' },
+              { x: 102, label: 'Curta', fill: '#F4EEDB' },
+              { x: 186, label: 'Longa', fill: '#E9DCB8' },
+            ].map((b, i) => (
+              <g key={b.label}>
+                <rect x={b.x} y="24" width="74" height="44" rx="8" fill={b.fill} stroke="#C9A44C" strokeWidth="1.5" />
+                <text x={b.x + 37} y="50" textAnchor="middle" fill="#18181B" fontSize="10.5" fontWeight="700">
+                  {b.label}
+                </text>
+                {i < 2 && (
+                  <path d={`M${b.x + 76} 46 L${b.x + 84} 46`} stroke="#9E7B2F" strokeWidth="2" markerEnd="url(#arr)" />
+                )}
+              </g>
+            ))}
+          </g>
+        )}
+        {topicId === 3 && (
+          <g>
+            <rect x="16" y="18" width="108" height="56" rx="8" fill="#F5F4F0" stroke="#D6D1C4" strokeWidth="1.2" />
+            <text x="70" y="38" textAnchor="middle" fill="#7A7469" fontSize="9.5" fontWeight="700">PASSIVO</text>
+            <line x1="34" y1="52" x2="106" y2="52" stroke="#BDB6A7" strokeWidth="2.5" strokeLinecap="round" />
+            <rect x="156" y="18" width="108" height="56" rx="8" fill="#F4EEDB" stroke="#C9A44C" strokeWidth="1.8" />
+            <text x="210" y="38" textAnchor="middle" fill="#8A6920" fontSize="9.5" fontWeight="700">ATIVO</text>
+            <path d="M174 56 Q192 42 210 56 T246 46" fill="none" stroke="#9E7B2F" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+        )}
+        {topicId === 4 && (
+          <g fill="none">
+            <path d="M22 20 Q60 68 135 76" stroke="#C9C3B5" strokeWidth="2" strokeDasharray="4 3" />
+            <path d="M22 20 Q55 44 82 22 Q120 42 152 22 Q195 36 256 22" stroke="#9E7B2F" strokeWidth="2.5" strokeLinecap="round" />
+            {[82, 152, 222].map((cx) => (
+              <circle key={cx} cx={cx} cy="22" r="4.5" fill="#C9A44C" stroke="#FFF" strokeWidth="1.5" />
+            ))}
+          </g>
+        )}
+        {topicId === 5 && (
+          <g>
+            <circle cx="140" cy="46" r="16" fill="#F4EEDB" stroke="#C9A44C" strokeWidth="2" />
+            <circle cx="140" cy="46" r="5" fill="#9E7B2F" />
+            {[[52, 22], [52, 70], [228, 22], [228, 70]].map(([x, y], i) => (
+              <g key={i}>
+                <line x1="140" y1="46" x2={x} y2={y} stroke="#C9A44C" strokeWidth="1.5" />
+                <rect x={x - 22} y={y - 10} width="44" height="20" rx="6" fill="#FAF8F3" stroke="#DFD5BC" strokeWidth="1.5" />
+              </g>
+            ))}
+          </g>
+        )}
+        {topicId === 6 && (
+          <g>
+            <rect x="44" y="10" width="192" height="72" rx="6" fill="#FAF8F3" stroke="#C9A44C" strokeWidth="1.5" />
+            <line x1="100" y1="10" x2="100" y2="62" stroke="#DFD5BC" strokeWidth="1.5" />
+            <line x1="44" y1="62" x2="236" y2="62" stroke="#DFD5BC" strokeWidth="1.5" />
+            <line x1="56" y1="26" x2="88" y2="26" stroke="#9E7B2F" strokeWidth="2" />
+            <line x1="56" y1="38" x2="84" y2="38" stroke="#9E7B2F" strokeWidth="2" />
+            <line x1="114" y1="26" x2="220" y2="26" stroke="#7A7469" strokeWidth="2" />
+            <line x1="114" y1="38" x2="205" y2="38" stroke="#BDB6A7" strokeWidth="2" />
+            <line x1="56" y1="72" x2="180" y2="72" stroke="#C9A44C" strokeWidth="2" />
+          </g>
+        )}
+        {topicId === 7 && (
+          <g>
+            {[0, 1, 2, 3, 4].map((d) => (
+              <g key={d}>
+                <rect x={22 + d * 48} y="16" width="40" height="60" rx="6" fill="#FAF8F3" stroke="#DFD5BC" strokeWidth="1.2" />
+                <rect x={26 + d * 48} y="24" width="32" height="12" rx="3" fill="#E9DCB8" />
+                <rect x={26 + d * 48} y="42" width="32" height="10" rx="3" fill="#C9A44C" />
+                <rect x={26 + d * 48} y="58" width="32" height="10" rx="3" fill="#F4EEDB" />
+              </g>
+            ))}
+          </g>
+        )}
+        {topicId === 8 && (
+          <g>
+            <rect x="34" y="18" width="90" height="56" rx="7" fill="#FAF8F3" stroke="#C9A44C" strokeWidth="1.5" />
+            <line x1="50" y1="36" x2="108" y2="36" stroke="#9E7B2F" strokeWidth="2" />
+            <line x1="50" y1="48" x2="96" y2="48" stroke="#BDB6A7" strokeWidth="2" />
+            <path d="M130 46 L156 46" stroke="#9E7B2F" strokeWidth="2" strokeDasharray="3 3" />
+            <rect x="162" y="14" width="84" height="64" rx="8" fill="#F4EEDB" stroke="#C9A44C" strokeWidth="1.5" />
+            <circle cx="204" cy="46" r="14" fill="#FFF" stroke="#9E7B2F" strokeWidth="1.5" />
+            <path d="M198 46 L202 50 L211 41" fill="none" stroke="#9E7B2F" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        )}
+        {topicId === 9 && (
+          <g>
+            <circle cx="90" cy="46" r="28" fill="#F4EEDB" stroke="#DFD5BC" strokeWidth="5" />
+            <path d="M90 18 A28 28 0 1 1 65 60" fill="none" stroke="#9E7B2F" strokeWidth="5" strokeLinecap="round" />
+            <text x="90" y="50" textAnchor="middle" fill="#18181B" fontSize="11" fontWeight="700">FOCO</text>
+            <rect x="148" y="24" width="106" height="44" rx="8" fill="#FAF8F3" stroke="#C9A44C" strokeWidth="1.5" />
+            <path d="M164 54 L182 40 L200 48 L220 32 L238 38" fill="none" stroke="#9E7B2F" strokeWidth="2.5" strokeLinecap="round" />
+          </g>
+        )}
+        {topicId === 10 && (
+          <g>
+            {[0, 1, 2, 3, 4].map((s) => (
+              <rect
+                key={s}
+                x={30 + s * 46}
+                y={64 - s * 11}
+                width="34"
+                height={18 + s * 11}
+                rx="4"
+                fill={s >= 3 ? '#C9A44C' : '#E9DCB8'}
+              />
+            ))}
+            <path d="M35 58 Q135 45 235 16" fill="none" stroke="#9E7B2F" strokeWidth="2" strokeLinecap="round" />
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
 interface InteractiveTopicsBookProps {
   topics: LearningTopic[];
 }
@@ -278,11 +414,13 @@ export function InteractiveTopicsBook({ topics }: InteractiveTopicsBookProps) {
                     {topic.description}
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-[#DFD5BC] bg-white p-3 shadow-sm sm:mt-5 sm:p-4">
+                  <PillarIllustration topicId={topic.id} />
+
+                  <div className="mt-3 rounded-xl border border-[#DFD5BC] bg-white px-3 py-2.5 shadow-sm sm:mt-4 sm:px-4 sm:py-3">
                     <p className="text-[10px] font-bold tracking-[0.18em] text-[#9E7B2F] uppercase sm:text-[11px]">
                       No Manual Completo
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#57534A] sm:text-sm">
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#57534A] sm:text-xs">
                       Guia passo a passo com quadros visuais e aplicação direta na sua rotina de
                       estudos.
                     </p>
