@@ -5,22 +5,13 @@ import { useGSAP } from '@gsap/react';
 import {
   BookOpen,
   Brain,
-  Calendar,
   Check,
-  Compass,
-  Database,
   FileText,
-  Laptop,
-  LayoutGrid,
   Lock,
-  Repeat,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Tablet,
-  Target,
   X,
-  Zap,
 } from 'lucide-react';
 import {
   BENEFITS,
@@ -29,7 +20,6 @@ import {
   LEARNING_TOPICS,
   PASSIVE_VS_ACTIVE,
   PURCHASE_FLOW,
-  type LearningTopic,
 } from './data/content';
 import { PRODUCT_CONFIG, formatProductPrice } from './config/product';
 import { initTracking } from './lib/tracking';
@@ -42,34 +32,9 @@ import { LegalModal, type ModalKind } from './components/LegalModal';
 import { BrainExplorer3D } from './components/BrainExplorer3D';
 import { BookPreviewGallery } from './components/BookPreviewGallery';
 import { SynapseBridge } from './components/SynapseBridge';
+import { InteractiveTopicsBook } from './components/InteractiveTopicsBook';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-function TopicIcon({ name }: { name: LearningTopic['icon'] }) {
-  const cls = 'h-5 w-5 text-[#E5C76B]';
-  switch (name) {
-    case 'brain':
-      return <Brain className={cls} aria-hidden="true" />;
-    case 'database':
-      return <Database className={cls} aria-hidden="true" />;
-    case 'zap':
-      return <Zap className={cls} aria-hidden="true" />;
-    case 'repeat':
-      return <Repeat className={cls} aria-hidden="true" />;
-    case 'sparkles':
-      return <Sparkles className={cls} aria-hidden="true" />;
-    case 'layout':
-      return <LayoutGrid className={cls} aria-hidden="true" />;
-    case 'calendar':
-      return <Calendar className={cls} aria-hidden="true" />;
-    case 'laptop':
-      return <Laptop className={cls} aria-hidden="true" />;
-    case 'target':
-      return <Target className={cls} aria-hidden="true" />;
-    case 'compass':
-      return <Compass className={cls} aria-hidden="true" />;
-  }
-}
 
 export function App() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -340,35 +305,12 @@ export function App() {
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                 UM NOVO MÉTODO PARA APRENDER.
               </h2>
-              <p className="mt-4 text-base text-[#B5B2A8]">
-                Dez pilares práticos organizados de forma progressiva — da ciência da memória à
-                construção de hábitos reais de estudo.
+              <p className="mt-3 text-base text-[#B5B2A8]">
+                Folheie os 10 pilares do método para ver o que você vai destravar no manual.
               </p>
             </div>
 
-            <div className="topics-grid mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-              {LEARNING_TOPICS.map((topic) => (
-                <article
-                  key={topic.id}
-                  className="topic-card group flex items-start gap-4 rounded-xl border border-white/[0.08] bg-[#121212] p-6 transition-colors hover:border-[#C9A44C]/45 hover:bg-[#161512]"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#C9A44C]/30 bg-[#C9A44C]/10 transition-colors group-hover:bg-[#C9A44C]/20">
-                    <TopicIcon name={topic.icon} />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-xs font-bold tracking-widest text-[#C9A44C]">
-                        {String(topic.id).padStart(2, '0')}
-                      </span>
-                      <h3 className="text-base font-bold text-white sm:text-lg">{topic.title}</h3>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#B5B2A8]">
-                      {topic.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <InteractiveTopicsBook topics={LEARNING_TOPICS} />
           </div>
         </section>
 
