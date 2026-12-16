@@ -2,6 +2,7 @@ export interface LearningTopic {
   id: number;
   title: string;
   description: string;
+  highlight: string;
   icon:
     | 'brain'
     | 'database'
@@ -52,60 +53,70 @@ export const LEARNING_TOPICS: LearningTopic[] = [
     id: 1,
     title: 'Neurociência e aprendizagem',
     description: 'Como o cérebro filtra e grava o que realmente importa.',
+    highlight: 'Quem entende como o cérebro aprende para de estudar no escuro.',
     icon: 'brain',
   },
   {
     id: 2,
     title: 'Funcionamento da memória',
     description: 'O caminho para sair do esquecimento rápido e fixar conteúdos.',
+    highlight: 'Memorizar não é força bruta — é enviar o sinal certo para o lugar certo.',
     icon: 'database',
   },
   {
     id: 3,
     title: 'Estudo ativo na prática',
     description: 'Como transformar leitura passiva em raciocínio ativo.',
+    highlight: 'Passar o olho cansa; provocar o cérebro transforma leitura em domínio.',
     icon: 'zap',
   },
   {
     id: 4,
     title: 'Ritmo de revisões',
     description: 'O momento certo para revisar antes que o conteúdo apague.',
+    highlight: 'Estudar uma vez acende a ideia; revisar no ponto exato torna permanente.',
     icon: 'repeat',
   },
   {
     id: 5,
     title: 'Estratégias de retenção',
     description: 'Gatilhos mentais e associações para lembrar sob pressão.',
+    highlight: 'O cérebro lembra do que cria imagem e conexão — nunca de texto solto.',
     icon: 'sparkles',
   },
   {
     id: 6,
     title: 'Anotação estratégica',
     description: 'Um modelo de página que transforma resumos em revisão rápida.',
+    highlight: 'Suas anotações devem acelerar a revisão, não virar outro livro para reler.',
     icon: 'layout',
   },
   {
     id: 7,
     title: 'Planejamento semanal',
     description: 'Como distribuir matérias e revisões sem se perder na rotina.',
+    highlight: 'Constância vence maratona: um plano leve supera horas sem direção.',
     icon: 'calendar',
   },
   {
     id: 8,
     title: 'Recursos digitais',
     description: 'Ferramentas selecionadas para acelerar sua organização e retenção.',
+    highlight: 'Use a tecnologia para automatizar revisões, não para distrair seu foco.',
     icon: 'laptop',
   },
   {
     id: 9,
     title: 'Foco e produtividade',
     description: 'Como render mais em menos tempo sem exaustão mental.',
+    highlight: 'Menos horas travado na mesa, mais clareza mental e rendimento real.',
     icon: 'target',
   },
   {
     id: 10,
     title: 'Consistência de hábitos',
     description: 'O passo a passo para manter disciplina até nos dias difíceis.',
+    highlight: 'Motivação oscila; um sistema simples mantém você evoluindo todos os dias.',
     icon: 'compass',
   },
 ];
